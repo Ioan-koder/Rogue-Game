@@ -39,7 +39,7 @@
             position: absolute;
             display: flex;
             align-items: center;
-            gap: 2px; /* Отступ между полосками */
+            gap: 2px;
         }
         .hp {
             width: 8px;
@@ -168,7 +168,6 @@
                 }
             }
 
-            // Добавление меча
             for (var i = 0; i < 2; i++) {
                 while (true) {
                     var x = Math.floor(Math.random() * 40);
@@ -221,21 +220,21 @@
                 let newY = this.hero.y;
 
                 switch (e.which) {
-                    case 65: // A
+                    case 65:
                         newX--;
-                        break; // Влево
-                    case 87: // W
+                        break;
+                    case 87:
                         newY--;
-                        break; // Вверх
-                    case 68: // D
+                        break;
+                    case 68:
                         newX++;
-                        break; // Вправо
-                    case 83: // S
+                        break;
+                    case 83:
                         newY++;
-                        break; // Вниз
-                    case 32: // Space
+                        break;
+                    case 32:
                         this.attack();
-                        break; // Атака
+                        break;
                 }
 
                 if (newX >= 0 && newX < 40 && newY >= 0 && newY < 24 && (this.map[newY][newX] === 0 || this.map[newY][newX] === 2)) {
@@ -286,9 +285,9 @@
                     if (item.type === 'health') {
                         this.hero.health = Math.min(this.hero.health + 1, 5); 
                     } else if (item.type === 'sword') {
-                        this.hero.swordActive = true; // Активируем меч
+                        this.hero.swordActive = true;
                     }
-                    return false; // Удаляем предмет
+                    return false;
                 }
                 return true; 
             });
@@ -298,12 +297,12 @@
             for (var i = 0; i < this.enemies.length; i++) {
                 if ((Math.abs(this.hero.x - this.enemies[i].x) === 1 && this.hero.y === this.enemies[i].y) ||
                     (Math.abs(this.hero.y - this.enemies[i].y) === 1 && this.hero.x === this.enemies[i].x)) {
-                    let damage = this.hero.swordActive ? 3 : 1; // Урон с мечом или без
+                    let damage = this.hero.swordActive ? 3 : 1;
                     this.enemies[i].health -= damage; 
                     if (this.enemies[i].health <= 0) {
                         this.enemies.splice(i, 1); 
                     }
-                    this.hero.swordActive = false; // Деактивируем меч после первого удара
+                    this.hero.swordActive = false;
                     break; 
                 }
             }
@@ -316,7 +315,7 @@
                     this.hero.health -= 1; 
                     if (this.hero.health <= 0) {
                         alert('Игрок погиб! Игра окончена.');
-                        location.reload(); // Перезагружаем страницу
+                        location.reload();
                     }
                     break;
                 }
